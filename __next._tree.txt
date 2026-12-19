@@ -1,0 +1,3 @@
+:HL["/seaweed-braid/_next/static/chunks/1ikqngee9-6vx.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"OnRL9ZH39MJYZsgOBlnDs","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
