@@ -171,7 +171,7 @@ function TiltMark() {
 
 /* ---------- water ---------- */
 
-const WATER_WIDTH = 32;
+const WATER_WIDTH = 44;
 
 function Water({ d, c }: { d: string; c: ColorName }) {
   if (c === "none") return null;
@@ -194,13 +194,15 @@ function WaterCell({ f, color }: { f: CellFlow; color: (v: number) => ColorName 
       </>
     );
   }
+  // A crossing: the falling water is the heavier one (or equal), so the lighter
+  // water running sideways is drawn on top of it. Light water floats.
   return (
     <>
-      <Water d={Hz} c={left} />
-      {top !== "none" && left !== "none" && (
-        <path d="M50 26V74" className="strand-gap water-gap" strokeWidth={46} />
-      )}
       <Water d={V} c={top} />
+      {top !== "none" && left !== "none" && (
+        <path d="M18 50H82" className="strand-gap water-gap" strokeWidth={WATER_WIDTH + 16} />
+      )}
+      <Water d={Hz} c={left} />
     </>
   );
 }
