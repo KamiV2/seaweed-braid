@@ -1,0 +1,765 @@
+:root {
+  --bg: #e6f7f3;
+  --dots: #cce6e1;
+  --ink: #103344;
+  --muted: #436273;
+  --paper: #fffef6;
+  --edge: #103344;
+  --focus: #7041ed;
+  --danger: #b71630;
+  --chapter: #56edaf;
+  --shadow: 4px 5px 0 var(--edge);
+  font:
+    16px/1.45 "SFMono-Regular",
+    Menlo,
+    Consolas,
+    "Liberation Mono",
+    monospace;
+  color: var(--ink);
+  background: var(--bg);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #102434;
+    --dots: #1c3748;
+    --ink: #f2fff8;
+    --muted: #bad6dd;
+    --paper: #203e50;
+    --edge: #06131e;
+    --focus: #ffda50;
+    --danger: #ff919a;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: radial-gradient(var(--dots) 1px, transparent 1.5px) center/16px 16px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 5px;
+}
+main {
+  width: min(700px, 92%);
+  margin: auto;
+  padding: clamp(24px, 6vh, 72px) 0 42px;
+}
+h1,
+p,
+ol {
+  margin: 0;
+  padding: 0;
+}
+ol {
+  list-style: none;
+  display: grid;
+}
+.waterfall {
+  --chapter: #68dfff;
+}
+.equi {
+  --chapter: #ff9ada;
+}
+.title h1,
+.chapter-card,
+.level,
+.stage,
+button,
+.button,
+.chapter header {
+  background: var(--paper);
+  border: 3px solid var(--edge);
+  box-shadow: var(--shadow);
+}
+.title svg {
+  display: block;
+  width: 100%;
+}
+.title p,
+.num,
+.counter,
+.count,
+.crumb,
+summary,
+.weights {
+  font-size: 0.81rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.title p {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 32px 0 18px;
+  letter-spacing: 0.15em;
+}
+.title p::before,
+.title p::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  background: var(--ink);
+}
+.chapters {
+  gap: 18px;
+}
+.chapter-card {
+  display: grid;
+  align-items: center;
+  column-gap: 20px;
+  grid-template-columns: 80px 1fr 108px auto;
+  grid-template-areas: "badge num progress play" "badge name progress play";
+  padding: 16px 22px 16px 16px;
+}
+.badge {
+  grid-area: badge;
+  width: 100%;
+  padding: 7%;
+  border: 3px solid var(--edge);
+  background: var(--chapter);
+  box-shadow: inset 0 -5px #102f4426;
+}
+.num {
+  grid-area: num;
+  color: var(--muted);
+}
+.name {
+  grid-area: name;
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: -0.05em;
+  line-height: 1.25;
+}
+.play {
+  grid-area: play;
+  background: var(--ink);
+  width: 15px;
+  height: 21px;
+  clip-path: polygon(
+    0 0,
+    33% 0,
+    33% 16%,
+    66% 16%,
+    66% 33%,
+    100% 33%,
+    100% 67%,
+    66% 67%,
+    66% 84%,
+    33% 84%,
+    33% 100%,
+    0 100%
+  );
+}
+.progress {
+  grid-area: progress;
+  position: relative;
+  height: 14px;
+  border: 2px solid var(--ink);
+  background: var(--dots);
+  margin-top: 25px;
+}
+.bar {
+  display: block;
+  height: 100%;
+  background: #16bd86;
+}
+.progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 8%, var(--ink) 8% 10%);
+}
+.label {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.92rem;
+}
+.foot {
+  text-align: center;
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.foot a,
+.crumb:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.crumb {
+  align-self: center;
+}
+.chapter header {
+  margin: 24px 0;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  column-gap: 20px;
+  grid-template-areas: "badge num" "badge title";
+  align-items: center;
+}
+.chapter h1 {
+  font-size: clamp(1.2rem, 5vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+summary {
+  cursor: pointer;
+  width: fit-content;
+}
+details p {
+  margin-top: 8px;
+  max-width: 64ch;
+}
+.levels {
+  margin-top: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 14px;
+}
+.level {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-weight: bold;
+  font-size: 1.2rem;
+  background: var(--chapter);
+  color: #103344;
+}
+.level.locked {
+  background: var(--dots);
+  color: var(--muted);
+  border: 2px solid;
+  box-shadow: 2px 2px;
+}
+.level.locked::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 6px;
+  width: 8px;
+  height: 6px;
+  background: currentColor;
+  box-shadow: 0 -3px 0 -1px;
+}
+.level.solved {
+  background: #103344;
+  color: white;
+}
+.level.solved::after {
+  content: "✓";
+  position: absolute;
+  right: 3px;
+  top: 0;
+  color: #56edaf;
+  font-size: 0.8rem;
+}
+/* Game */
+.game {
+  display: grid;
+  gap: 18px;
+  padding-top: clamp(16px, 4vh, 42px);
+  grid-template-columns: minmax(0, 1fr);
+}
+.game-head,
+.game-head h1,
+.actions,
+.levelnav,
+.counters,
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.game-head,
+.levelnav {
+  justify-content: space-between;
+}
+.game-head h1 {
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+.count {
+  color: var(--muted);
+}
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+  background: #e0efed;
+}
+.waterfall .stage {
+  background: #d6ecf8;
+}
+.equi .stage {
+  background: #ece6f3;
+}
+/* Equi flips one board between two pictures: keep the tiles identical in both. */
+.game.equi .board .tile-bg {
+  fill: #f1eff4;
+  stroke: #8e8a9c;
+}
+.game.equi .board .fixed .tile-bg {
+  fill: #cfcad9;
+}
+.board {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  max-height: clamp(260px, 100svh - 365px, 700px);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.weights {
+  display: grid;
+  justify-items: center;
+  font-size: 0.68rem;
+  color: #103344;
+  gap: 3px;
+  margin-right: 6px;
+}
+.weights i {
+  width: 24px;
+  height: clamp(10px, 3vh, 26px);
+  border: 2px solid #173146;
+  box-shadow: inset 0 0 0 1px #f7fbfa;
+}
+.cell,
+.free {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cell.fixed {
+  cursor: not-allowed;
+  --tile: #b4c2ca;
+}
+.cell {
+  --tile: #fffef9;
+}
+.tile-bg {
+  fill: var(--tile);
+  stroke: #91a9b0;
+  stroke-width: 2;
+}
+.cell.tilted:not(.fixed) {
+  --tile: #fff1a6;
+}
+.tilted .tile-bg {
+  stroke: #173447;
+  stroke-width: 4;
+}
+.cell:focus,
+.free:focus {
+  outline: none;
+}
+.cell:focus-visible .tile-bg {
+  stroke: #8026ec;
+  stroke-width: 8;
+}
+.strand,
+.strand-gap,
+.strand-edge {
+  fill: none;
+}
+.strand-gap {
+  stroke: var(--tile);
+}
+.game.equi .water-gap {
+  stroke: #f1eff4;
+}
+.game.equi .fixed .water-gap {
+  stroke: #cfcad9;
+}
+.strand-edge {
+  stroke: #627988;
+}
+.ghost {
+  stroke: #a0b9be;
+  stroke-width: 5;
+  stroke-dasharray: 6 6;
+}
+.tilt-mark {
+  stroke: #112e42;
+}
+.board .tilt-mark {
+  stroke-width: 10;
+}
+.bead {
+  stroke: #173146;
+  stroke-width: 3;
+}
+.bead.empty {
+  fill: #eef4f4;
+  stroke-dasharray: 5 5;
+}
+.free-ring {
+  fill: transparent;
+}
+.free:hover .free-ring,
+.free:focus-visible .free-ring {
+  stroke: #ffdf60;
+  stroke-width: 4;
+}
+.panel {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  grid-template-areas: "counters actions" "status status" "nav nav";
+}
+.counters {
+  grid-area: counters;
+  gap: 6px;
+}
+.counter {
+  gap: 6px;
+  background: var(--paper);
+  padding: 5px 8px;
+  border: 2px solid var(--edge);
+}
+.counter:first-child {
+  background: var(--chapter);
+  color: #103344;
+}
+.counter b {
+  font-size: 1.15rem;
+}
+.counter.over {
+  color: white;
+  background: #b71630;
+}
+.swatch {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #103344;
+}
+.icon-bg {
+  fill: #fff1a6;
+  stroke: #103344;
+  stroke-width: 2;
+}
+.actions {
+  grid-area: actions;
+}
+.status {
+  grid-area: status;
+  text-align: center;
+  color: var(--danger);
+  font-weight: bold;
+}
+.status.win {
+  color: #103344;
+  background: #56edaf;
+}
+.levelnav {
+  grid-area: nav;
+}
+button,
+.button {
+  cursor: pointer;
+  padding: 9px 15px;
+  font: inherit;
+  font-weight: bold;
+  color: inherit;
+  border-radius: 0;
+  box-shadow: 3px 4px var(--edge);
+}
+button:disabled,
+.disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.primary {
+  background: #56edaf;
+  color: #103344;
+}
+.view-toggle {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  gap: 6px;
+}
+.view-toggle span {
+  padding: 5px clamp(12px, 5vw, 36px);
+}
+.view-toggle .on {
+  background: var(--chapter);
+  color: #103344;
+}
+.toggles .stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--chapter);
+  pointer-events: none;
+  transform: translateX(101%);
+  animation: reveal 0.38s steps(14);
+}
+.toggles.view-waterfall .stage::after {
+  animation-name: reverse-reveal;
+}
+@keyframes reveal {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes reverse-reveal {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+.stage:has(.won) {
+  border-color: #00845e;
+  box-shadow: 4px 5px #00845e;
+}
+@media (hover: hover) {
+  .chapter-card:hover,
+  a.level:hover,
+  button:enabled:hover,
+  a.button:hover {
+    background: var(--chapter, var(--paper));
+    color: #103344;
+  }
+  .cell:not(.fixed):hover .tile-bg {
+    stroke: #6645d9;
+    stroke-width: 5;
+  }
+}
+@media (max-width: 600px) {
+  .chapter-card,
+  .chapter header {
+    grid-template-columns: 56px 1fr auto;
+    column-gap: 10px;
+    padding: 12px 10px;
+  }
+  .chapter header {
+    grid-template-columns: 56px 1fr;
+  }
+  .chapter-card {
+    grid-template-areas: "badge num play" "badge name play" "badge progress play";
+  }
+  .name {
+    font-size: 1.17rem;
+  }
+  .progress {
+    width: 60%;
+    height: 10px;
+    margin: 8px 0 3px;
+  }
+  .label {
+    left: 105%;
+    bottom: -6px;
+    text-align: left;
+    font-size: 0.75rem;
+  }
+  .play {
+    width: 10px;
+    height: 15px;
+  }
+  .num {
+    font-size: 0.7rem;
+  }
+  .stage {
+    padding: 4px;
+  }
+  .board {
+    max-height: 65svh;
+  }
+  .weights {
+    font-size: 0.55rem;
+    margin-right: 1px;
+  }
+  .panel {
+    grid-template-columns: 1fr;
+    grid-template-areas: "counters" "actions" "status" "nav";
+  }
+  .actions,
+  .counters {
+    justify-content: center;
+  }
+  .game,
+  .panel {
+    gap: 12px;
+  }
+  .game-head h1 {
+    font-size: 1.1rem;
+  }
+  .levels {
+    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  }
+}
+/* ---------- layout stability ----------
+   The board area keeps one height on every level and in both views, and every row
+   of controls keeps its size whatever it shows, so buttons never move under the
+   pointer: not between levels, not when a level is solved, not on hover. */
+.game {
+  grid-template-rows: auto auto 1fr auto;
+}
+.game-head {
+  flex-wrap: nowrap;
+  min-height: 2.2rem;
+}
+.game-head h1 {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html {
+  scrollbar-gutter: stable;
+}
+main {
+  padding-top: clamp(16px, 4vh, 42px);
+}
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  height: 2.2rem;
+}
+.game-head {
+  height: 2.2rem;
+}
+.stage {
+  height: clamp(260px, 100svh - 380px, 700px);
+}
+.stage .board {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+}
+.weights {
+  flex: none;
+}
+.panel {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "counters counters" "status actions" "nav nav";
+}
+/* Room for up to eight counters (tilts + seven colours) on one row. */
+.counters {
+  flex-wrap: nowrap;
+  min-height: 2.6rem;
+  gap: 8px;
+}
+.counter {
+  padding: 4px 8px;
+}
+.counter {
+  flex: none;
+  flex-wrap: nowrap;
+}
+.counter b {
+  min-width: 2ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.actions {
+  flex-wrap: nowrap;
+}
+.actions button {
+  min-width: 7.5em;
+  justify-content: center;
+}
+.status {
+  height: 2.9rem;
+  line-height: 2.9rem;
+  overflow: hidden;
+  text-align: left;
+  padding: 0 12px;
+}
+.levelnav {
+  flex-wrap: nowrap;
+}
+.levelnav > :not(.view-toggle) {
+  min-width: 8.5em;
+  justify-content: center;
+  text-align: center;
+}
+button,
+.button {
+  transition: none;
+  white-space: nowrap;
+}
+button:enabled:active,
+a.button:active {
+  transform: translate(3px, 4px);
+  box-shadow: none;
+}
+.view-toggle {
+  min-height: 2.6rem;
+}
+@media (max-width: 600px) {
+  .stage {
+    height: clamp(240px, 100svh - 360px, 520px);
+  }
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "counters" "actions" "status" "nav";
+  }
+  /* Two reserved rows, so a level with many colours doesn't push anything down. */
+  .counters {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    min-height: 5.6rem;
+  }
+  .status {
+    text-align: center;
+  }
+  /* No room between Prev and Next: the toggle drops to its own last row. */
+  .levelnav {
+    flex-wrap: wrap;
+  }
+  .levelnav .view-toggle {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+
+/* A chapter that isn't open yet: same card, greyed out, not clickable. */
+.chapter-card.locked {
+  filter: grayscale(1);
+  opacity: 0.5;
+  cursor: default;
+}
+.chapter-card.locked:hover {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
